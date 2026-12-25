@@ -4,7 +4,7 @@
 
 <div align="center">
 
-**[下载 ZIP · Download](https://github.com/xiaosirongyao/ue5-performance-skill/releases/download/v1.1.0/ue5-performance-v1.1.0.zip)**　·　[安装 · Install](#install)　·　[实测 · Benchmarks](docs/benchmarks.md)　·　[使用示例 · Prompts](docs/prompts.md)　·　[许可 · License](LICENSE)
+**[下载 ZIP · Download](https://github.com/xiaosirongyao/ue5-performance-skill/releases/download/v1.2.0/ue5-performance-v1.2.0.zip)**　·　[安装 · Install](#install)　·　[实测 · Benchmarks](docs/benchmarks.md)　·　[使用示例 · Prompts](docs/prompts.md)　·　[许可 · License](LICENSE)
 
 </div>
 
@@ -24,7 +24,12 @@ No UE plugin is required. The optional offline CSV tool uses only the Python sta
 **平均帧率提升 52.0%，从 58.83 跑到 89.44 FPS。** 对比城市原图和优化版，7 个固定机位中有 **5 个提升超过 45%**。变化最大的是桥下近景，从 51.97 提到 92.10 FPS。<br>
 **Average FPS rose 52.0%, from 58.83 to 89.44.** Comparing the original and optimized city maps, **5 of 7 fixed views gained over 45%**. The close-up under the bridge saw the largest gain, from 51.97 to 92.10 FPS.
 
-![城市原图与优化版的七机位对比。FPS gains range from 28.5% to 77.2% across seven views.](https://raw.githubusercontent.com/xiaosirongyao/ue5-performance-skill/main/assets/city-fps.png)
+![街道起点、反向街道和俯瞰的同机位截图对比。Three matched views with measured FPS and frame times.](https://raw.githubusercontent.com/xiaosirongyao/ue5-performance-skill/main/assets/city-demo.gif)
+
+**[下载 7 机位高清演示 · Download 1080p MP4](https://github.com/xiaosirongyao/ue5-performance-skill/releases/download/v1.2.0/city-benchmark-1080p.mp4)**　31 s · 8.4 MB　｜　[静态对比图 · Still chart](https://raw.githubusercontent.com/xiaosirongyao/ue5-performance-skill/main/assets/city-fps.png)
+
+分界线左边是原图，右边是优化版。第一组里，左侧玻璃楼的反光减弱了。下方虚线是 60 FPS 的帧预算（16.67 ms）。**街道起点超时帧从 167/167 降到 0/167**，橙线是优化前，青线是优化后。画面为同机位截图，曲线与 FPS 来自引擎采样。<br>
+The wipe shows the original on the left and the optimized map on the right. In the first view, the glass tower on the left loses some reflections. The dashed line marks the 16.67 ms budget for 60 FPS. **Misses at street level fell from 167/167 (orange) to 0/167 (teal).** The images are matched screenshots. Frame times and FPS come from engine captures.
 
 我们把 946 件道具合并为 122 组局部实例，调整了分区加载、远景剔除、阴影和反射。每版合计 1,169 个稳定帧，平均每帧从 **17.00 降到 11.18 ms**，减少 **34.2%**。代价是部分远处小物更早消失，玻璃幕墙反射偏暗。这次只测场景渲染，未测跑图、AI 或战斗。<br>
 We grouped 946 props into 122 local instanced meshes and tuned streaming, distance culling, shadows and reflections. Across 1,169 steady frames per version, mean frame time fell **34.2%, from 17.00 to 11.18 ms**. Some distant props disappear sooner and glass reflections are darker. This test covers static views only. Traversal, AI and combat were outside its scope.
@@ -60,7 +65,7 @@ These measurements come from the project work that informed the skill. The skill
 
 ## 安装 · Install
 
-1. 下载并解压 [v1.1.0](https://github.com/xiaosirongyao/ue5-performance-skill/releases/tag/v1.1.0)，或使用 [仓库 ZIP](https://github.com/xiaosirongyao/ue5-performance-skill/archive/refs/heads/main.zip)。找到包含 `SKILL.md` 的 **`ue5-performance`** 文件夹。<br>
+1. 下载并解压 [v1.2.0](https://github.com/xiaosirongyao/ue5-performance-skill/releases/tag/v1.2.0)，或使用 [仓库 ZIP](https://github.com/xiaosirongyao/ue5-performance-skill/archive/refs/heads/main.zip)。找到包含 `SKILL.md` 的 **`ue5-performance`** 文件夹。<br>
    Download and extract the release or repository ZIP. Locate the **`ue5-performance`** folder containing `SKILL.md`.
 2. 选下表一行，复制该文件夹。已有同名技能时先备份。<br>
    Pick one destination below and copy the folder there. Back up any existing version first.
@@ -134,7 +139,21 @@ python -B ue5-performance/scripts/frame_stats.py examples/frames.csv --fps 60 --
 添加时请备注 **GitHub + 项目需求**。<br>
 When adding me, please include **GitHub + a short description of your project needs**.
 
-[提交问题 · Report an issue](https://github.com/xiaosirongyao/ue5-performance-skill/issues)　·　[393869632@qq.com](mailto:393869632@qq.com)　·　[liangsipeng001@gmail.com](mailto:liangsipeng001@gmail.com)
+[提交问题 · Report an issue](https://github.com/xiaosirongyao/ue5-performance-skill/issues)　·　**邮箱 · Email**　[393869632@qq.com](mailto:393869632@qq.com)
 
 反馈请附引擎版本、复现步骤和脱敏统计。请勿公开项目源码、账号信息或完整私有日志。<br>
 Please include your UE version, reproduction steps and sanitized metrics. Keep private code, account details and raw internal logs out of public issues.
+
+---
+
+## 案例来源 · Behind the benchmarks
+
+**以上优化案例均来自 Steam 单机游戏[《末日逃离》](https://store.steampowered.com/app/4594480/_/?l=schinese)的实际开发与性能优化过程，展示的是项目中的真实改动和实测结果。** 城市对比记录了开发期间的一次场景渲染测试，完整游戏的帧率还会受到战斗、AI 和资源加载的影响。
+
+**All optimization examples above come from hands-on development and profiling of [Cataclysm Escape](https://store.steampowered.com/app/4594480/), a single-player game on Steam.** They document changes we made and the results we measured. The city comparison isolates one rendering test during development. Combat, AI and streaming also affect gameplay performance.
+
+<p align="center">
+  <a href="https://store.steampowered.com/app/4594480/"><img src="https://raw.githubusercontent.com/xiaosirongyao/ue5-performance-skill/main/assets/cataclysm-escape.jpg" width="920" alt="末日逃离 · Cataclysm Escape — View on Steam"></a>
+</p>
+
+<p align="center"><strong><a href="https://store.steampowered.com/app/4594480/">在 Steam 上查看《末日逃离》　·　View Cataclysm Escape on Steam ↗</a></strong></p>

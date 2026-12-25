@@ -2,13 +2,20 @@
 
 # 实测案例 · Field measurements
 
-一款 UE 5.8 三维游戏的历史测试。数据来自不同实验。各项收益不能相加，换硬件、关卡或画质后需要复测。<br>
-Historical captures from one UE 5.8 game. Each experiment answers a different question. Re-run on your own hardware, levels and quality settings.
+以下案例来自 UE 5.8 单机游戏[《末日逃离》](https://store.steampowered.com/app/4594480/_/?l=schinese)的实际开发。数据来自不同实验。各项收益不能相加，换硬件、关卡或画质后需要复测。<br>
+These measurements come from developing [Cataclysm Escape](https://store.steampowered.com/app/4594480/), a single-player UE 5.8 game. Each experiment answers a different question. Re-run on your own hardware, levels and quality settings.
 
 ## 01　3D 城市场景 · Original vs optimized city
 
 **1080p，七机位合计 58.83 → 89.44 FPS，提升 52.0%。** 其中 5 个机位超过 45%。原图中低于 60 FPS 的 4 个机位，优化后都超过了 80 FPS。<br>
 **At 1080p, pooled FPS rose 52.0% from 58.83 to 89.44.** Five of seven views gained over 45%. All four views that averaged below 60 FPS on the original map exceeded 80 FPS after optimization.
+
+![城市原图与优化版的七机位对比。FPS gains range from 28.5% to 77.2% across seven views.](https://raw.githubusercontent.com/xiaosirongyao/ue5-performance-skill/main/assets/city-fps.png)
+
+[3 机位动图 · Animated preview](../assets/city-demo.gif)　·　[下载 7 机位对比视频 · Download the full 1080p comparison](https://github.com/xiaosirongyao/ue5-performance-skill/releases/download/v1.2.0/city-benchmark-1080p.mp4)
+
+视频与动图用同机位的游戏截图对比画面。图中每条曲线按采样顺序绘制该机位的 167 个整帧间隔。橙色表示原图，青色表示优化版。播放速度与实测 FPS 无关。<br>
+The video and GIF compare matched in-engine screenshots. Each line plots all 167 frame intervals for that view in capture order. Orange shows the original, teal the optimized map. Playback speed is independent of measured FPS.
 
 | 固定机位 · View | `--phase` | 原图 · FPS | 优化版 · FPS | 帧率变化 · Δ FPS | 超出 60 FPS 帧预算 · Misses |
 |---|---|---:|---:|---:|---:|
