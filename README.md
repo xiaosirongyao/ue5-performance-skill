@@ -99,7 +99,9 @@ Project files support a static audit. Runtime findings require captures. Inspect
 
 ## 亲手找出那一帧 · Find the hitch
 
-![332 帧中第 22 帧达到 25.77 毫秒，发生在交互前。Frame 22 crossed the 60 FPS budget before interaction.](https://raw.githubusercontent.com/xiaosirongyao/ue5-performance-skill/main/assets/trace.png)
+![332 帧中第 22 帧达到 25.77 毫秒，发生在交互前。Frame 22 crossed the 60 FPS budget before interaction.](https://raw.githubusercontent.com/xiaosirongyao/ue5-performance-skill/refs/heads/main/assets/trace.png)
+
+[单独查看原图 · Open chart](assets/trace.png)　·　[332 帧数据 · Frame data](examples/frames.csv)
 
 下载完整仓库，在仓库根目录执行。使用 Python 3.9+，无需联网、安装依赖或打开游戏。<br>
 Run from the full repository root with Python 3.9+. No network, packages or running game required.
