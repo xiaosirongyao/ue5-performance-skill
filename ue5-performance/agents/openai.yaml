@@ -1,0 +1,5 @@
+interface:
+  display_name: "UE5 Performance"
+  short_description: "Trace UE5 hitches and compare frame times · UE5 性能诊断与复测"
+  default_prompt: "Use $ue5-performance to audit this Unreal project in read-only mode and propose one measurable test for each likely bottleneck."
+  brand_color: "#147D83"

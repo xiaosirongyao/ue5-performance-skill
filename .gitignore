@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+Thumbs.db
+*.utrace
+*.ue4stats
+*.log
+*.csv
+!examples/frames.csv
+Saved/
+Intermediate/
+!examples/actions-before.csv
+!examples/actions-after.csv
