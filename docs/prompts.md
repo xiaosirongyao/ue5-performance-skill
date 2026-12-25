@@ -91,6 +91,8 @@ python -B scripts/frame_stats.py "custom.csv" --column frame_ms --fps 120
   Supply uncompressed UTF-8 CSV with a header. `FrameTime` defaults to positive frame intervals in milliseconds. Seconds, FPS, timestamps and cumulative counters require conversion first.
 - `--phase` 可选，需要 `Phase` 列，区分大小写。`row` 从第一条数据记为 1，筛选阶段后保持原数据行号。<br>
   `--phase` optionally filters an exact value in a `Phase` column. Peak row numbering starts at one and preserves the original data index.
+- 同时给两个文件时，先放改前版本，再放改后版本。`throughput` 是总帧数除以总秒数，`Throughput change` 是第二个文件相对第一个文件的帧率变化。`--fps` 只设定超时统计的目标。请先核对画质、路线和各阶段占比。<br>
+  Pass the baseline first and the candidate second. `throughput` is total frames divided by total seconds. `Throughput change` compares the second file with the first. `--fps` sets the budget only. Verify quality, route and phase weights before interpreting the result.
 - 脚本不会自动删除开场、切镜或 GC 帧。大幅波动先检查计时范围，保留全程结果。<br>
   Startup, cut and GC frames remain in the result. Inspect the timing window and retain the full run.
 - 脚本离线读取 CSV，只向终端输出结果。给在线助手提供日志前先检查路径、账号和项目机密。<br>

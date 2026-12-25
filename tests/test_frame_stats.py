@@ -18,6 +18,26 @@ class FrameStatsTests(unittest.TestCase):
             if late:
                 self.assertEqual((s["peak_row"], s["peak"]), (22, 25.7737))
 
+    def test_city_comparison(self):
+        expected = {"spawn": 57.1, "underpass": 52.3, "detail": 77.2, "low": 28.5,
+                    "reverse": 54.6, "far": 41.2, "aerial": 55.2, None: 52.0}
+        for phase, delta in expected.items():
+            pair = []
+            for side in ("before", "after"):
+                path = ROOT / "examples" / f"city-{side}.csv"
+                with path.open(encoding="utf-8-sig") as stream:
+                    stats = summarize(read_frames(stream, phase=phase), 60)
+                self.assertEqual(stats["n"], 167 if phase else 1169)
+                pair.append(stats)
+            self.assertEqual(round(100 * (pair[1]["mean_fps"] / pair[0]["mean_fps"] - 1), 1), delta)
+            if phase is None:
+                self.assertEqual([s["over"] for s in pair], [653, 0])
+                self.assertEqual([round(s["mean_fps"], 2) for s in pair], [58.83, 89.44])
+
+    def test_throughput_from_total_time(self):
+        s = summarize([(1, 10), (2, 30)], 60)
+        self.assertEqual((s["mean_ms"], s["mean_fps"]), (20, 50))
+
     def test_published_action_chart(self):
         expected = {"melee": (11.859, 9.8576), "door": (10.5131, 9.3546),
                     "miss": (10.9773, 11.0493), "pickup": (10.8668, 9.3088)}

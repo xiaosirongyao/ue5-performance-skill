@@ -17,6 +17,9 @@ Respond in the user's language. Start with the symptom the player can reproduce.
 
 ## 02 · Baseline / 建立基线
 
+- Name both builds and list prior optimizations already present. Separate the earliest comparable baseline from the latest incremental change. If the original was never captured, leave cumulative gains unknown.
+- 先给两个版本命名，说明改前已有的优化。区分最早可比版本与上一轮版本。没有原始采样时，把累计提升标为未知。
+
 - Record CPU, GPU, RAM, VRAM, build, RHI, resolution, render scale, quality, upscaler, dynamic resolution, frame generation, VSync and cap. Keep camera, FOV, route, inputs, save state, AI load and seed comparable.
 - Choose a target with the user or report a baseline. Budget in ms = `1000 / target FPS`. At 30, 60, 90, 120 and 144 FPS the budgets are 33.33, 16.67, 11.11, 8.33 and 6.94 ms. Use the unrounded budget to count misses.
 - Separate Editor, PIE, standalone, packaged Development and Shipping. Prefer the target device. Collect first entry, first use, repeat use, warmed play, fast turns, camera cuts and streaming separately. Keep full-route metrics too. A warmed 60–120 s route is a useful starting point.
@@ -126,6 +129,9 @@ If available, the optional [offline helper](scripts/frame_stats.py) reads positi
 - 低配设备单独测。临时画质变更测试后恢复，不改玩家保存的设置。不同画质档保留一致的交互、关键碰撞和难度。
 
 ## 19 · Compare / 复测
+
+- For matched viewpoints report every view and the pooled FPS (total frames divided by total seconds). State window lengths, quality trade-offs and what was excluded. Never treat a pooled change as a minimum or add percentages across passes.
+- 多机位逐项列出，再用总帧数除以总秒数。说明取样窗口、画面代价与排除项。合并结果不能当作最低提升，不跨轮相加。
 
 - Change one factor per experiment. For short comparisons alternate A–B–B–A with equivalent warm-up. Use fresh processes for first use and state cache conditions. Keep run-level variation. A combined change only supports a combined result.
 - Report sample count, median, P95, P99, maximum and over-budget count for frame intervals. Report throughput as `1000 / mean interval in ms`. Distinguish a cost decrease from an FPS increase. Small or inconsistent differences are inconclusive.

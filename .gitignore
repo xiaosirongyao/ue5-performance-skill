@@ -12,3 +12,5 @@ Saved/
 Intermediate/
 !examples/actions-before.csv
 !examples/actions-after.csv
+!examples/city-before.csv
+!examples/city-after.csv

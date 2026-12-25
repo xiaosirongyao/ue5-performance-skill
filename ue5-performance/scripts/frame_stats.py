@@ -55,6 +55,7 @@ def summarize(frames, fps):
     values = sorted(x for _, x in samples)
     n = len(values)
     limit = 1000.0 / fps
+    mean_ms = statistics.mean(values)
     peak_row, peak = max(samples, key=lambda pair: pair[1])
 
     # Nearest index, with ties rounded up. Matches the source captures.
@@ -63,6 +64,8 @@ def summarize(frames, fps):
 
     return {
         "n": n,
+        "mean_ms": mean_ms,
+        "mean_fps": 1000.0 / mean_ms,
         "median": statistics.median(values),
         "p95": percentile(95),
         "p99": percentile(99),
@@ -89,12 +92,19 @@ def main():
             parser.error(f"{path.name}: {error}")
         reports.append((path, stats))
     for path, stats in reports:
-        print(f"{path} | {args.phase or 'all'} | {args.fps:g} FPS")
+        print(f"{path} | {args.phase or 'all'} | target {args.fps:g} FPS")
+        print("mean={mean_ms:.4f} ms  throughput={mean_fps:.2f} FPS".format(**stats))
         print(("n={n}  median={median:.2f} ms  P95={p95:.2f} ms  P99={p99:.2f} ms\n"
                "peak={peak:.2f} ms  row={peak_row}  over budget={over}/{n} "
                "({budget:.4f} ms)").format(**stats))
         if stats["n"] < 100:
             print("Small sample. Treat tail percentiles with caution.", file=sys.stderr)
+
+    if len(reports) == 2:
+        first, second = (report for _, report in reports)
+        delta = 100 * (second["mean_fps"] / first["mean_fps"] - 1)
+        print(f"Throughput change (second vs first) = {delta:+.1f}%")
+        print("Check workload, settings and sampling windows before comparing.")
 
 
 if __name__ == "__main__":

@@ -4,7 +4,7 @@
 
 <div align="center">
 
-**[下载 ZIP · Download](https://github.com/xiaosirongyao/ue5-performance-skill/releases/download/v1.0.1/ue5-performance-v1.0.1.zip)**　·　[安装 · Install](#install)　·　[实测 · Benchmarks](docs/benchmarks.md)　·　[使用示例 · Prompts](docs/prompts.md)　·　[许可 · License](LICENSE)
+**[下载 ZIP · Download](https://github.com/xiaosirongyao/ue5-performance-skill/releases/download/v1.1.0/ue5-performance-v1.1.0.zip)**　·　[安装 · Install](#install)　·　[实测 · Benchmarks](docs/benchmarks.md)　·　[使用示例 · Prompts](docs/prompts.md)　·　[许可 · License](LICENSE)
 
 </div>
 
@@ -19,17 +19,40 @@ No UE plugin is required. The optional offline CSV tool uses only the Python sta
 
 ## 能快多少？ · How much faster?
 
+### 1080p 城市场景 · 3D city benchmark
+
+**平均帧率提升 52.0%，从 58.83 跑到 89.44 FPS。** 对比城市原图和优化版，7 个固定机位中有 **5 个提升超过 45%**。变化最大的是桥下近景，从 51.97 提到 92.10 FPS。<br>
+**Average FPS rose 52.0%, from 58.83 to 89.44.** Comparing the original and optimized city maps, **5 of 7 fixed views gained over 45%**. The close-up under the bridge saw the largest gain, from 51.97 to 92.10 FPS.
+
+![城市原图与优化版的七机位对比。FPS gains range from 28.5% to 77.2% across seven views.](https://raw.githubusercontent.com/xiaosirongyao/ue5-performance-skill/main/assets/city-fps.png)
+
+我们把 946 件道具合并为 122 组局部实例，调整了分区加载、远景剔除、阴影和反射。每版合计 1,169 个稳定帧，平均每帧从 **17.00 降到 11.18 ms**，减少 **34.2%**。代价是部分远处小物更早消失，玻璃幕墙反射偏暗。这次只测场景渲染，未测跑图、AI 或战斗。<br>
+We grouped 946 props into 122 local instanced meshes and tuned streaming, distance culling, shadows and reflections. Across 1,169 steady frames per version, mean frame time fell **34.2%, from 17.00 to 11.18 ms**. Some distant props disappear sooner and glass reflections are darker. This test covers static views only. Traversal, AI and combat were outside its scope.
+
+[查看七个机位和测试条件 · See all seven views and test conditions](docs/benchmarks.md)　·　[原图数据 · Before](examples/city-before.csv)　·　[优化版数据 · After](examples/city-after.csv)
+
+在解压后的仓库根目录复算 · Reproduce from the extracted repository with Python 3.9+
+
+```bash
+python -B ue5-performance/scripts/frame_stats.py examples/city-before.csv examples/city-after.csv
+```
+
+### 已优化项目再调一轮 · Incremental gains
+
+开发者在以下测试前已经做过多轮优化。这里的“改前”指单轮改动前的版本。项目最初版本缺少同条件采样，因此无法计算全程累计提升。<br>
+The developer had already optimized the game over several passes before the following tests. Each baseline captures the start of one pass. Comparable data from the game's first build is unavailable, so the total gain remains unknown.
+
 ![四种动作的 P95 帧耗时变化。Melee −16.9%, pickup −14.3%, door −11.0%, missed kick +0.7%.](https://raw.githubusercontent.com/xiaosirongyao/ue5-performance-skill/main/assets/actions.png)
 
 在一款 UE 5.8 三维动作游戏中，我们把高频资源准备移到加载期，缩小交互查询范围，并减少组件重建。**近战、拾取、开门的 P95 帧耗时下降了 11.0%–16.9%**，踢空则上升了 0.7%。P95 表示约 95% 的采样帧耗时不超过该值。每次动作只重复了两遍，结果只描述这组测试。
 
 In one UE 5.8 action game, we prepared common assets during loading, narrowed interaction queries and reduced component rebuilds. **P95 frame time fell 11.0%–16.9%** during melee, pickup and door opening. A missed kick ran 0.7% slower at P95. Each action was repeated twice. P95 is the frame time at or below which roughly 95% of samples fall.
 
-> **少画 33%，能多跑 33% 吗？** 另一次 1080p 测试中，绘制调用减少 32.9%，稳定段平均帧率从 118.5 变为 119.4 FPS。约 0.7% 的差距可能落在测量波动内。<br>
-> **Do 33% fewer draws mean 33% more FPS?** In a separate 1080p test, draw calls fell 32.9% while steady-state throughput moved from 118.5 to 119.4 FPS. The roughly 0.7% difference may be noise.
+> **少画 33%，能多跑 33% 吗？** 另一次 1080p 室内测试中，绘制调用减少 32.9%，稳定段平均帧率从 118.5 变为 119.4 FPS。约 0.7% 的差距可能落在测量波动内。<br>
+> **Do 33% fewer draws mean 33% more FPS?** In a separate 1080p interior test, draw calls fell 32.9% while steady-state throughput moved from 118.5 to 119.4 FPS. The roughly 0.7% difference may be noise.
 
-这些数据来自编写本技能之前的项目实测。安装技能本身不会改变游戏帧率。<br>
-These measurements come from the project work that informed the skill. Installing it alone has no effect on frame rate.
+这些数据来自编写本技能之前的项目实测。技能帮助你定位瓶颈和验证改动，实际收益取决于项目。<br>
+These measurements come from the project work that informed the skill. The skill helps you find bottlenecks and verify changes. Gains depend on the project.
 
 **[完整结果、硬件和测试限制 · Results, hardware and limitations →](docs/benchmarks.md)**
 
@@ -37,7 +60,7 @@ These measurements come from the project work that informed the skill. Installin
 
 ## 安装 · Install
 
-1. 下载并解压 [v1.0.1](https://github.com/xiaosirongyao/ue5-performance-skill/releases/tag/v1.0.1)，或使用 [仓库 ZIP](https://github.com/xiaosirongyao/ue5-performance-skill/archive/refs/heads/main.zip)。找到包含 `SKILL.md` 的 **`ue5-performance`** 文件夹。<br>
+1. 下载并解压 [v1.1.0](https://github.com/xiaosirongyao/ue5-performance-skill/releases/tag/v1.1.0)，或使用 [仓库 ZIP](https://github.com/xiaosirongyao/ue5-performance-skill/archive/refs/heads/main.zip)。找到包含 `SKILL.md` 的 **`ue5-performance`** 文件夹。<br>
    Download and extract the release or repository ZIP. Locate the **`ue5-performance`** folder containing `SKILL.md`.
 2. 选下表一行，复制该文件夹。已有同名技能时先备份。<br>
    Pick one destination below and copy the folder there. Back up any existing version first.
