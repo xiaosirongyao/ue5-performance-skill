@@ -7,7 +7,7 @@ Historical captures from one UE 5.8 game. Each experiment answers a different qu
 
 ## 01　同一动作的慢帧 · Action frame times
 
-![P95 before and after, with the missed kick slightly worse](../assets/actions.png)
+![P95 before and after, with the missed kick slightly worse](https://raw.githubusercontent.com/xiaosirongyao/ue5-performance-skill/main/assets/actions.png)
 
 **问题**　第一次用技能和接近交互物时，能否减少帧时间尖峰，同时保持攻击时序、伤害和画质？<br>
 **Question**　Can we reduce slow frames around attacks and interactions while preserving combat timing, damage and visual quality?
@@ -64,7 +64,7 @@ Same machine, instrumented Shipping build, 1920 × 1080, matched content, pipeli
 
 ## 03　一次 25.77 ms 的停顿 · A 25.77 ms hitch
 
-![A frame spike at row 22 in the transition before the interaction](../assets/trace.png)
+![A frame spike at row 22 in the transition before the interaction](https://raw.githubusercontent.com/xiaosirongyao/ue5-performance-skill/main/assets/trace.png)
 
 [这 332 帧 · The 332 rows](../examples/frames.csv) 是另一次 1080p Shipping 受控测试的连续片段。前 170 帧包含脚本瞬移后的过渡，后 162 帧是实际交互。唯一超出 60 FPS 预算的帧在交互开始之前。<br>
 This continuous excerpt comes from a separate controlled 1080p Shipping run. The first 170 frames cover a scripted transition following teleportation. The next 162 cover the interaction. The only miss happened before the interaction began.

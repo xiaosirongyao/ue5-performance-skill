@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="assets/cover.png" width="100%" alt="UE5 Performance · 三维游戏性能优化 · Codex and Claude Code">
+  <img src="https://raw.githubusercontent.com/xiaosirongyao/ue5-performance-skill/main/assets/cover.png" width="100%" alt="UE5 Performance · 三维游戏性能优化 · Codex and Claude Code">
 </p>
 
 <div align="center">
 
-**[下载 ZIP · Download](https://github.com/xiaosirongyao/ue5-performance-skill/releases/download/v1.0.0/ue5-performance-v1.0.0.zip)**　·　[安装 · Install](#install)　·　[实测 · Benchmarks](docs/benchmarks.md)　·　[使用示例 · Prompts](docs/prompts.md)　·　[许可 · License](LICENSE)
+**[下载 ZIP · Download](https://github.com/xiaosirongyao/ue5-performance-skill/releases/download/v1.0.1/ue5-performance-v1.0.1.zip)**　·　[安装 · Install](#install)　·　[实测 · Benchmarks](docs/benchmarks.md)　·　[使用示例 · Prompts](docs/prompts.md)　·　[许可 · License](LICENSE)
 
 </div>
 
@@ -19,7 +19,7 @@ No UE plugin is required. The optional offline CSV tool uses only the Python sta
 
 ## 能快多少？ · How much faster?
 
-![四种动作的 P95 帧耗时变化。Melee −16.9%, pickup −14.3%, door −11.0%, missed kick +0.7%.](assets/actions.png)
+![四种动作的 P95 帧耗时变化。Melee −16.9%, pickup −14.3%, door −11.0%, missed kick +0.7%.](https://raw.githubusercontent.com/xiaosirongyao/ue5-performance-skill/main/assets/actions.png)
 
 在一款 UE 5.8 三维动作游戏中，我们把高频资源准备移到加载期，缩小交互查询范围，并减少组件重建。**近战、拾取、开门的 P95 帧耗时下降了 11.0%–16.9%**，踢空则上升了 0.7%。P95 表示约 95% 的采样帧耗时不超过该值。每次动作只重复了两遍，结果只描述这组测试。
 
@@ -37,7 +37,7 @@ These measurements come from the project work that informed the skill. Installin
 
 ## 安装 · Install
 
-1. 下载并解压 [v1.0.0](https://github.com/xiaosirongyao/ue5-performance-skill/releases/tag/v1.0.0)，或使用 [仓库 ZIP](https://github.com/xiaosirongyao/ue5-performance-skill/archive/refs/heads/main.zip)。找到包含 `SKILL.md` 的 **`ue5-performance`** 文件夹。<br>
+1. 下载并解压 [v1.0.1](https://github.com/xiaosirongyao/ue5-performance-skill/releases/tag/v1.0.1)，或使用 [仓库 ZIP](https://github.com/xiaosirongyao/ue5-performance-skill/archive/refs/heads/main.zip)。找到包含 `SKILL.md` 的 **`ue5-performance`** 文件夹。<br>
    Download and extract the release or repository ZIP. Locate the **`ue5-performance`** folder containing `SKILL.md`.
 2. 选下表一行，复制该文件夹。已有同名技能时先备份。<br>
    Pick one destination below and copy the folder there. Back up any existing version first.
@@ -71,7 +71,7 @@ Project files support a static audit. Runtime findings require captures. Inspect
 
 ## 亲手找出那一帧 · Find the hitch
 
-![332 帧中第 22 帧达到 25.77 毫秒，发生在交互前。Frame 22 crossed the 60 FPS budget before interaction.](assets/trace.png)
+![332 帧中第 22 帧达到 25.77 毫秒，发生在交互前。Frame 22 crossed the 60 FPS budget before interaction.](https://raw.githubusercontent.com/xiaosirongyao/ue5-performance-skill/main/assets/trace.png)
 
 下载完整仓库，在仓库根目录执行。使用 Python 3.9+，无需联网、安装依赖或打开游戏。<br>
 Run from the full repository root with Python 3.9+. No network, packages or running game required.
@@ -104,6 +104,12 @@ python -B ue5-performance/scripts/frame_stats.py examples/frames.csv --fps 60 --
 **允许商业游戏开发与收费服务，限制转售技能本身。** 你可以销售自己的游戏，免费分享带许可的技能改版。销售技能、译版或把它放入付费合集需要另行书面许可。详见[自定义许可](LICENSE)。
 
 **Commercial game development and paid services are allowed.** You can sell your games and share adaptations free of charge under the [custom license](LICENSE). Selling the skill, its translations or paid bundles containing it requires separate written permission.
+
+### 联系作者 · Contact
+
+**微信 · WeChat**　`sipeng8899`<br>
+添加时请备注 **GitHub + 项目需求**。<br>
+When adding me, please include **GitHub + a short description of your project needs**.
 
 [提交问题 · Report an issue](https://github.com/xiaosirongyao/ue5-performance-skill/issues)　·　[393869632@qq.com](mailto:393869632@qq.com)　·　[liangsipeng001@gmail.com](mailto:liangsipeng001@gmail.com)
 
